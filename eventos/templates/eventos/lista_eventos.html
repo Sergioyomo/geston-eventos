@@ -1,0 +1,22 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+    <h1>Lista de eventos</h1>
+<h2>Filtro</h2>
+    <form action="" method="get">
+        <label for="nombre">Nombre: </label>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento">
+
+
+        <button type="submit" name="filtrar">Filtrar</button>
+    </form>
+
+    <!-- Lista de eventos -->
+    <ul>
+        {% for evento in eventos %}
+            <li>{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</li>
+        {% empty %}
+            <li>No hay eventos disponibles.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
