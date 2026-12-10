@@ -1,0 +1,51 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+    <h1>{% if action == 'edit' %}Editar {% elif action == 'detail' %}Detalles {% else %}Nuevo{% endif %} evento</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {% if action == 'detail' %}
+            <fieldset disabled>
+        {% endif %}
+
+        {{ formulario.as_p }}
+
+        {% if action == 'detail' %}
+            </fieldset>
+        {% endif %}
+        <!-- EL Form necesita la declaración de la etiqueta form, el token y el botón de envio -->
+        <!-- <p>{{formulario.nombre.label_tag}} {{formulario.nombre}} {{formulario.nombre.errors}}</p>
+            <p>{{formulario.direccion.label_tag}} {{formulario.direccion}} {{formulario.direccion.errors}}</p>
+            <p>{{formulario.aforo.label_tag}} {{formulario.aforo}} {{formulario.aforo.errors}}</p> 
+            <p>{{formulario.disponible.label_tag}} {{formulario.disponible}} {{formulario.disponible.errors}}</p>
+            <p>{{formulario.email.label_tag}} {{formulario.email}} {{formulario.email.errors}}</p> 
+            <p>{{formulario.fecha.label_tag}} {{formulario.fecha}} {{formulario.fecha.errors}}</p>
+            <p>{{formulario.precio.label_tag}} {{formulario.precio}} {{formulario.precio.errors}}</p> 
+            {% if formulario.email.help_text %} 
+                <small>{{formulario.email.help_text}}</small>
+            {% endif %} -->
+        <!-- <label for="nombre">Nombre: </label>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento" required>
+        <br><br>
+
+
+        <label for="direccion">Dirección: </label>
+        <input type="text" id="direccion" name="direccion" placeholder="Dirección del evento" required>
+        <br><br>
+        
+        <label for="aforo">Aforo: </label>
+        <input type="number" id="aforo" name="aforo" placeholder="Aforo del evento" required>
+        <br><br> -->
+
+        {% if action != 'detail' %}
+            <button type="submit">{% if action == 'edit' %}Actualizar{% else %}Crear{% endif %} evento</button>
+        {% endif %}
+    </form>
+    
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'listaeventos' %}">Volver a la página principal</a>
+{% endblock %}

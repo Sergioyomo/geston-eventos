@@ -1,0 +1,10 @@
+{% extends "eventos/base.html" %}
+
+{% block contenido %}
+<h1>Contacto</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ formulario.as_p }}
+    <button type="submit">Enviar</button>
+</form>
+{% endblock %}

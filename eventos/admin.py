@@ -4,3 +4,5 @@ from .models import *
 # Register your models here.
 
 admin.site.register(Evento)
+admin.site.register(Lugar)
+admin.site.register(Contacto)

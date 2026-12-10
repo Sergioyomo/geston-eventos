@@ -2,10 +2,10 @@
 
 {% block contenido %}
     <h1>Lista de eventos</h1>
-<h2>Filtro</h2>
+    <h2>Filtro</h2>
     <form action="" method="get">
         <label for="nombre">Nombre: </label>
-        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento">
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento" value="{{ request.GET.nombre }}">
 
 
         <button type="submit" name="filtrar">Filtrar</button>
@@ -14,9 +14,15 @@
     <!-- Lista de eventos -->
     <ul>
         {% for evento in eventos %}
-            <li>{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</li>
+            <li><a href="{% url 'detalleevento' evento.pk %}">{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</a></li>
         {% empty %}
             <li>No hay eventos disponibles.</li>
         {% endfor %}
     </ul>
+
+    <a href="{% url 'nuevoevento' %}">Creación de evento</a>
+
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
 {% endblock %}
