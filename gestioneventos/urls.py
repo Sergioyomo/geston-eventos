@@ -26,4 +26,5 @@ urlpatterns = [
     path('eventos/detalle/<int:pk>', detalleevento, name='detalleevento'),
     path('eventos/editar/<int:pk>', editarevento, name='editarevento'),
     path('contacto', contacto, name='contacto'),
+    path('eventos/eliminar/<int:pk>', eliminar_evento, name='eliminarevento' ),
 ]

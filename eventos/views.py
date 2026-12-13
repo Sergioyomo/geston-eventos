@@ -103,3 +103,16 @@ def contacto(request):
         formulario = ContactoForm()
         
     return render(request, 'eventos/contacto.html', {'formulario': formulario})
+
+def eliminar_evento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    if request.method == "POST":
+        evento.delete()
+
+        messages.success(
+            request,
+            "Evento eliminado correctamente."
+        )
+        return redirect("listaeventos")
+    return render(request,"eventos/evento_confirmar.html", {
+        "evento":evento})

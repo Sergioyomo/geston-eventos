@@ -46,6 +46,11 @@
         <p>{{ mensaje }}</p>
     {% endif %}
 
+    {% if action == 'edit' %}
+    <a href="{% url 'eliminarevento' pk=formulario.instance.pk %}" class="btn">Eliminar</a>
+    {% endif %}
+
+
     <br>
     <a href="{% url 'listaeventos' %}">Volver a la página principal</a>
 {% endblock %}
