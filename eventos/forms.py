@@ -13,6 +13,7 @@ def validar_email_evento(valor):
 
 class BuscarActividadForm(forms.Form):
     nombre = forms.CharField(max_length=200, label="Nombre: ", required=True)
+    
     # disponible = forms.BooleanField(
         # label="Disponible",
         # required=False,
@@ -53,7 +54,7 @@ class BuscarActividadForm(forms.Form):
 
         # return datos
     
-#class EventoForm(forms.ModelForm):
+class EventoForm(forms.ModelForm):
     # Los campos que declaremos por encima de la clase Meta sobreescriben 
     # los campos del modelo, por lo que podemos añadir validaciones, help_text, etc.
     # Por ejemplo, para el campo precio, podemos añadir un validador propio.

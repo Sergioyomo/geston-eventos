@@ -2,12 +2,12 @@
 {% load crispy_forms_tags %}
 
 {% block contenido %}
-    <h1>{% if action == 'edit' %}Editar {% elif action == 'detail' %}Detalles {% else %}Nuevo{% endif %} evento</h1>
+    <h1>{% if action == 'edit' %}Editar {% elif action == 'detail' %}Detalles {% else %}Nueva{% endif %} actividad</h1>
     {% if action == 'detail' %}
-        {% if evento.imagen %}
+        {% if actividad.imagen %}
 
-            <img src="{{ evento.imagen.url }}"
-                alt="{{ evento.nombre }}"
+            <img src="{{ actividad.imagen.url }}"
+                alt="{{ actividad.nombre }}"
                 width="300">
 
         {% endif %}
@@ -48,7 +48,7 @@
         <br><br> -->
 
         {% if action != 'detail' %}
-            <button type="submit">{% if action == 'edit' %}Actualizar{% else %}Crear{% endif %} evento</button>
+            <button type="submit">{% if action == 'edit' %}Actualizar{% else %}Crear{% endif %} actividad</button>
         {% endif %}
     </form>
     
@@ -57,10 +57,10 @@
     {% endif %}
 
     {% if action == 'edit' %}
-    <a href="{% url 'eliminarevento' pk=formulario.instance.pk %}" class="btn">Eliminar</a>
+    <a href="{% url 'eliminaractividad' pk=formulario.instance.pk %}" class="btn">Eliminar</a>
     {% endif %}
 
 
     <br>
-    <a href="{% url 'listaeventos' %}">Volver a la página principal</a>
+    <a href="{% url 'listaactividades' %}">Volver a la página principal</a>
 {% endblock %}

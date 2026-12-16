@@ -5,4 +5,5 @@ urlpatterns = [
 
     path("", views.listaactividades, name="listaactividades"),
     path("buscar/", views.buscaractividad, name="buscaractividad"),
+    path("nuevo/", views.nuevaactividad, name="nuevaactividad"),
 ]

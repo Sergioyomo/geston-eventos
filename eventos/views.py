@@ -45,6 +45,58 @@ def buscaractividad(request):
         "formulario":formulario,       
     }
     return render(request,"eventos/buscar_actividad.html", context)
+
+
+def nuevaactividad(request):
+    if request.method == "POST":
+        formulario = BuscarActividadForm(request.POST, request.FILES) # Para POST, formulario con datos
+        
+        # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
+        if formulario.is_valid():
+            formulario.save()
+            
+            messages.success(request, "Actividad creada correctamente")
+            
+            return redirect("listaactividades")
+    else:
+        formulario = BuscarActividadForm() # Para GET, formulario vacío
+    
+    return render(request, 'eventos/evento_form.html', {'formulario': formulario})
+
+def eliminar_actividad(request, pk):
+    actividad = get_object_or_404(Actividad, pk=pk)
+    if request.method == "POST":
+        actividad.delete()
+
+        messages.success(
+            request,
+            "Actividad eliminada correctamente."
+        )
+        return redirect("listaactividades")
+    return render(request,"eventos/evento_confirmar.html", {
+        "actividad":actividad})
+
+def editaractividad(request, pk):
+    evento = get_object_or_404(Actividad, pk=pk)
+    if request.method == "POST":
+        formulario = BuscarActividadForm(request.POST, request.FILES, instance=evento)
+        
+        if formulario.is_valid():
+            formulario.save()
+            
+            messages.success(request, "Actividad actualizada correctamente.")
+            return redirect("listaeventos")
+    
+    else:
+        actividad = get_object_or_404(Actividad, pk=pk)
+        
+        formulario = BuscarActividadForm(instance=actividad) # Para GET, formulario con datos del evento
+    
+    return render(
+        request,
+        'eventos/evento_form.html',
+        {'formulario': formulario, 'action': 'edit'},
+    )
 """
 def detalleevento(request, pk):
     evento = get_object_or_404(Actividad, pk=pk)

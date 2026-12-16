@@ -6,6 +6,8 @@
     {% csrf_token %}
         {{formulario.as_p}}
         <button type="submit">Buscar</button>
+        <br>
+        <a href="{% url 'listaactividades' %}">Volver a la página principal</a>
 </form>
 <ul>
     {% for actividad in actividades %}
