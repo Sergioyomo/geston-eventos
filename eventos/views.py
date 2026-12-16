@@ -1,38 +1,59 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
-from .forms import ContactoForm, EventoForm
+from .forms import *
 from django.contrib import messages
-from django.utils import timezone
+#from django.utils import timezone
 
 # Create your views here.
 
-def listaeventos(request): 
-    eventos = Evento.objects.all().order_by('nombre')
-    context = {'eventos': eventos}
-    
+def listaactividades(request): 
+    actividades = Actividad.objects.all().order_by('nombre')
+    categorias = Actividad.Categorias.choices 
     # Dentro de esta vista capturamos el evento de Filtro de lista_eventos.html
-    nombre = request.GET.get("nombre", "")
-    if nombre:
-        eventos = eventos.filter(nombre__icontains=nombre)
-    else:
-        eventos = Evento.objects.all().order_by('nombre')
+    fecha = request.GET.get("fecha", "")
+    if fecha:
+        actividades = actividades.filter(fecha=fecha)
+
+    categoria = request.GET.get("categoria", "")
+    if categoria:
+        actividades = actividades.filter(categoria=categoria)
+
+    precio = request.GET.get("precio", "")
+    if precio:
+        actividades = actividades.filter(precio=precio)
         
     mensaje = request.session.pop("mensaje", "")
     context = {
-        "eventos": eventos,
-        "nombre": nombre,
-        "mensaje": mensaje,
+        "actividades": actividades,
+        "fecha": fecha,
+        "categoria": categoria,
+        "precio": precio,
+        "categorias": categorias,
     }
-    return render(request, "eventos/lista_eventos.html", context)
+    return render(request, "eventos/lista_actividades.html", context)
 
+def buscaractividad(request):
+    formulario = BuscarActividadForm(request.GET)
+    actividades = Actividad.objects.all().order_by('nombre')
+    if formulario.is_valid():
+        nombre = formulario.cleaned_data["nombre"]
+        if nombre:
+            actividades = actividades.filter(nombre__icontains=nombre)
+    context = {
+        "actividades":actividades,
+        "formulario":formulario,       
+    }
+    return render(request,"eventos/buscar_actividad.html", context)
+"""
 def detalleevento(request, pk):
-    evento = get_object_or_404(Evento, pk=pk)
+    evento = get_object_or_404(Actividad, pk=pk)
     formulario = EventoForm(instance=evento)
-    return render(request, "eventos/evento_form.html", {"formulario": formulario,'action': 'detail'})
+    return render(request, "eventos/evento_form.html", {"formulario": formulario,'action': 'detail','evento':evento})
 
 def nuevoevento(request):
     if request.method == "POST":
-        formulario = EventoForm(request.POST) # Para POST, formulario con datos
+        formulario = EventoForm(request.POST, request.FILES) # Para POST, formulario con datos
         
         # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
         if formulario.is_valid():
@@ -64,11 +85,11 @@ def nuevoevento(request):
         # return redirect("listaeventos")
 
     # return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
-    
+ 
 def editarevento(request, pk):
     evento = get_object_or_404(Evento, pk=pk)
     if request.method == "POST":
-        formulario = EventoForm(request.POST, instance=evento)
+        formulario = EventoForm(request.POST, request.FILES, instance=evento)
         
         if formulario.is_valid():
             formulario.save()
@@ -86,6 +107,7 @@ def editarevento(request, pk):
         'eventos/evento_form.html',
         {'formulario': formulario, 'action': 'edit'},
     )
+
     
 def contacto(request):
     if request.method == "POST":
@@ -116,3 +138,4 @@ def eliminar_evento(request, pk):
         return redirect("listaeventos")
     return render(request,"eventos/evento_confirmar.html", {
         "evento":evento})
+"""

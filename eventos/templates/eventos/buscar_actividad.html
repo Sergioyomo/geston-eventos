@@ -1,0 +1,17 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+
+<form method="get"> 
+    {% csrf_token %}
+        {{formulario.as_p}}
+        <button type="submit">Buscar</button>
+</form>
+<ul>
+    {% for actividad in actividades %}
+        <li>{{ actividad.nombre }}</li>
+    {% empty %}
+        <li>No hay actividaddes disponibles.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

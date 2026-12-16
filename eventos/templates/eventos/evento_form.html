@@ -1,14 +1,24 @@
 {% extends 'eventos/base.html' %}
+{% load crispy_forms_tags %}
 
 {% block contenido %}
     <h1>{% if action == 'edit' %}Editar {% elif action == 'detail' %}Detalles {% else %}Nuevo{% endif %} evento</h1>
-    <form action="" method="post">
+    {% if action == 'detail' %}
+        {% if evento.imagen %}
+
+            <img src="{{ evento.imagen.url }}"
+                alt="{{ evento.nombre }}"
+                width="300">
+
+        {% endif %}
+    {% endif %}
+    <form action="" method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {% if action == 'detail' %}
             <fieldset disabled>
         {% endif %}
 
-        {{ formulario.as_p }}
+        {% crispy formulario %}
 
         {% if action == 'detail' %}
             </fieldset>

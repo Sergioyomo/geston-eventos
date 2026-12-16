@@ -1,0 +1,38 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+    <h1>Lista de las actividades</h1>
+    <a href="{% url 'buscaractividad' %}">Buscar actividad</a>
+    <h2>Filtro</h2>
+    <form action="" method="get">
+        <label for="fecha">fecha: </label>
+        <input type="date" id="fecha" name="fecha" value="{{ request.GET.fecha }}">
+        <br>
+        <label for="categoria">categoria: </label>
+        <select name="categoria" id="categoria">
+            <option value="">seleccionar categoria</option>
+            {% for valor,etiqueta in categorias %}
+                <option value="{{valor}}" {% if categoria == valor %} selected {% endif %}>{{etiqueta}}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="precio">precio: </label>
+        <input type="number" id="precio" name="precio" value="{{ request.GET.precio }}">    
+
+        <button type="submit" name="filtrar">Filtrar</button>
+    </form>
+
+    <!-- Lista de eventos -->
+    <ul>
+        {% for actividad in actividades %}
+            <li>{{ actividad.nombre }}</li>
+        {% empty %}
+            <li>No hay actividaddes disponibles.</li>
+        {% endfor %}
+    </ul>
+
+
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+{% endblock %}

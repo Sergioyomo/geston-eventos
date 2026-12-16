@@ -1,6 +1,9 @@
 from django import forms
 from django.utils.html import format_html
 from .models import *
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Layout, Row, Column
+
 
 # Función validadora: antes de la clase
 def validar_email_evento(valor):
@@ -8,18 +11,8 @@ def validar_email_evento(valor):
         raise forms.ValidationError("Usa Gmail o Hotmail.")
 
 
-# class EventoForm(forms.Form):
-    # nombre = forms.CharField(max_length=200, label="Nombre: ", required=True)
-    # direccion = forms.CharField(max_length=100, label='Dirección: ')
-    # aforo = forms.IntegerField(
-            # min_value=0,
-            # max_value=500,
-            # label="Aforo: ",
-            # help_text=format_html( #Format_html no requerido, cosa vista por cuenta propia.
-                # '<span style="color: gray;">{}</span>',
-                # "Aforo máximo permitido en EL EVENTO",
-            # ),
-    # )
+class BuscarActividadForm(forms.Form):
+    nombre = forms.CharField(max_length=200, label="Nombre: ", required=True)
     # disponible = forms.BooleanField(
         # label="Disponible",
         # required=False,
@@ -60,18 +53,18 @@ def validar_email_evento(valor):
 
         # return datos
     
-class EventoForm(forms.ModelForm):
+#class EventoForm(forms.ModelForm):
     # Los campos que declaremos por encima de la clase Meta sobreescriben 
     # los campos del modelo, por lo que podemos añadir validaciones, help_text, etc.
     # Por ejemplo, para el campo precio, podemos añadir un validador propio.
-    precio = forms.DecimalField(
-        max_digits=5,
-        decimal_places=2,
-        required=False,
-        help_text="El precio no puede ser negativo.",
-    )
+    #precio = forms.DecimalField(
+        #max_digits=5,
+        #decimal_places=2,
+        #required=False,
+        #help_text="El precio no puede ser negativo.",
+    #)
     
-    class Meta:
+    """class Meta:
         model = Evento
         fields = '__all__'
         # Si excluimos un campo que pasa por un cleaner en views.py se producirá un error por validación. 
@@ -84,7 +77,34 @@ class EventoForm(forms.ModelForm):
             'direccion': forms.Textarea(attrs={'rows': 2, 'cols': 40}),
             'fecha':forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         }
-        
+    
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        self.helper = FormHelper()
+
+        self.helper.form_tag = False
+
+        self.helper.layout = Layout(
+
+            "nombre",
+
+            "email",
+            Row(
+                Column("direccion", css_class="col-md-6"),
+                Column("disponible", css_class="col-md-6"),
+
+            ),
+
+            Row(
+                Column("fecha", css_class="col-md-4"),
+                Column("precio", css_class="col-md-4"),
+                Column("aforo", css_class="col-md-4")
+            )
+            ,"imagen"
+        )
+
     def clean_precio(self):
 
         precio = self.cleaned_data["precio"]
@@ -107,3 +127,15 @@ class ContactoForm(forms.ModelForm):
             'telefono': 'Teléfono de contacto',
         }
         exclude = ['usuario_creacion', 'fecha_creacion']
+
+class ReservaForm(forms.Form):
+
+    evento = forms.ModelChoiceField(
+        queryset=Evento.objects.all()
+    )
+
+    asistentes = forms.IntegerField(
+        min_value=1,
+        max_value=5
+    )
+"""

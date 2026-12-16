@@ -1,5 +1,7 @@
 from django.urls import path, include
 from eventos.views import *
+from django.conf import settings
+from django.conf.urls.static import static
 """
 URL configuration for gestioneventos project.
 
@@ -22,9 +24,12 @@ from django.urls import path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('eventos.urls')),
-    path('eventos/nuevo', nuevoevento, name='nuevoevento'),
-    path('eventos/detalle/<int:pk>', detalleevento, name='detalleevento'),
-    path('eventos/editar/<int:pk>', editarevento, name='editarevento'),
-    path('contacto', contacto, name='contacto'),
-    path('eventos/eliminar/<int:pk>', eliminar_evento, name='eliminarevento' ),
+    #path('eventos/nuevo', nuevoevento, name='nuevoevento'),
+    #path('eventos/detalle/<int:pk>', detalleevento, name='detalleevento'),
+    #path('eventos/editar/<int:pk>', editarevento, name='editarevento'),
+    #path('eventos/eliminar/<int:pk>', eliminar_evento, name='eliminarevento' ),
 ]
+
+if settings.DEBUG:
+
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
