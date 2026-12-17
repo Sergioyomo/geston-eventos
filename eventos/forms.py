@@ -54,7 +54,7 @@ class BuscarActividadForm(forms.Form):
 
         # return datos
     
-class EventoForm(forms.ModelForm):
+class ActividadForm(forms.ModelForm):
     # Los campos que declaremos por encima de la clase Meta sobreescriben 
     # los campos del modelo, por lo que podemos añadir validaciones, help_text, etc.
     # Por ejemplo, para el campo precio, podemos añadir un validador propio.
@@ -65,17 +65,13 @@ class EventoForm(forms.ModelForm):
         #help_text="El precio no puede ser negativo.",
     #)
     
-    """class Meta:
-        model = Evento
+    class Meta:
+        model = Actividad
         fields = '__all__'
         # Si excluimos un campo que pasa por un cleaner en views.py se producirá un error por validación. 
         # No se deben excluir campos que sea necesarios para la validación.
         exclude = [""]
-        labels = {
-            'direccion': 'Dirección del evento',
-        }
         widgets = {
-            'direccion': forms.Textarea(attrs={'rows': 2, 'cols': 40}),
             'fecha':forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         }
     
@@ -89,21 +85,25 @@ class EventoForm(forms.ModelForm):
 
         self.helper.layout = Layout(
 
-            "nombre",
-
-            "email",
             Row(
-                Column("direccion", css_class="col-md-6"),
-                Column("disponible", css_class="col-md-6"),
+                Column("nombre", css_class="col-md-6"),
+                Column("fecha", css_class="col-md-6"),
 
             ),
 
             Row(
-                Column("fecha", css_class="col-md-4"),
                 Column("precio", css_class="col-md-4"),
-                Column("aforo", css_class="col-md-4")
+                Column("cancelada", css_class="col-md-4"),
+                Column("lugar_id", css_class="col-md-4")
             )
-            ,"imagen"
+            ,
+
+            Row(
+                Column("organizadores", css_class="col-md-4"),
+                Column("plazas", css_class="col-md-4"),
+                Column("categoria", css_class="col-md-4"),
+            ),
+            "imagen"
         )
 
     def clean_precio(self):
@@ -116,27 +116,64 @@ class EventoForm(forms.ModelForm):
             )
 
         return precio
-    
-class ContactoForm(forms.ModelForm):
+
+class InscripcionForm(forms.ModelForm):
+
     class Meta:
-        model = Contacto
+        model = Inscripcion
         fields = '__all__'
-        labels = {
-            'nombre': 'Nombre del contacto',
-            'email': 'Correo electrónico',
-            'mensaje': 'Mensaje del contacto',
-            'telefono': 'Teléfono de contacto',
-        }
-        exclude = ['usuario_creacion', 'fecha_creacion']
+        # Si excluimos un campo que pasa por un cleaner en views.py se producirá un error por validación. 
+        # No se deben excluir campos que sea necesarios para la validación.
+        exclude = [""]
+    
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        self.helper = FormHelper()
+
+        self.helper.form_tag = False
+
+        self.helper.layout = Layout(
+
+            Row(
+                Column("nombre", css_class="col-md-6"),
+                Column("email", css_class="col-md-6"),
+
+            ),
+
+            Row(
+                Column("telefono", css_class="col-md-4"),
+                Column("asistentes", css_class="col-md-4"),
+                Column("actividad_id", css_class="col-md-4")
+            ),
+            "observaciones"
+        )
+
+            
+
+
+"""
+class ContactoForm(forms.ModelForm):
+class Meta:
+    model = Contacto
+    fields = '__all__'
+    labels = {
+        'nombre': 'Nombre del contacto',
+        'email': 'Correo electrónico',
+        'mensaje': 'Mensaje del contacto',
+        'telefono': 'Teléfono de contacto',
+    }
+    exclude = ['usuario_creacion', 'fecha_creacion']
 
 class ReservaForm(forms.Form):
 
-    evento = forms.ModelChoiceField(
-        queryset=Evento.objects.all()
-    )
+evento = forms.ModelChoiceField(
+    queryset=Evento.objects.all()
+)
 
-    asistentes = forms.IntegerField(
-        min_value=1,
-        max_value=5
-    )
+asistentes = forms.IntegerField(
+    min_value=1,
+    max_value=5
+)
 """

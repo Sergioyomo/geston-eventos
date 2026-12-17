@@ -24,11 +24,7 @@ from django.urls import path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('eventos.urls')),
-    path('eventos/nuevo', nuevaactividad, name='nuevaactividad'),
-    #path('eventos/detalle/<int:pk>', detalleevento, name='detalleevento'),
-    #path('eventos/editar/<int:pk>', editarevento, name='editarevento'),
-    path('eventos/eliminar/<int:pk>', eliminar_actividad, name='eliminaractividad' ),
-]
+    ]
 
 if settings.DEBUG:
 

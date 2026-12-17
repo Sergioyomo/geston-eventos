@@ -49,7 +49,7 @@ def buscaractividad(request):
 
 def nuevaactividad(request):
     if request.method == "POST":
-        formulario = BuscarActividadForm(request.POST, request.FILES) # Para POST, formulario con datos
+        formulario = ActividadForm(request.POST, request.FILES) # Para POST, formulario con datos
         
         # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
         if formulario.is_valid():
@@ -59,7 +59,7 @@ def nuevaactividad(request):
             
             return redirect("listaactividades")
     else:
-        formulario = BuscarActividadForm() # Para GET, formulario vacío
+        formulario = ActividadForm() # Para GET, formulario vacío
     
     return render(request, 'eventos/evento_form.html', {'formulario': formulario})
 
@@ -79,30 +79,48 @@ def eliminar_actividad(request, pk):
 def editaractividad(request, pk):
     evento = get_object_or_404(Actividad, pk=pk)
     if request.method == "POST":
-        formulario = BuscarActividadForm(request.POST, request.FILES, instance=evento)
+        formulario = ActividadForm(request.POST, request.FILES, instance=evento)
         
         if formulario.is_valid():
             formulario.save()
             
             messages.success(request, "Actividad actualizada correctamente.")
-            return redirect("listaeventos")
+            return redirect("listaactividades")
     
     else:
         actividad = get_object_or_404(Actividad, pk=pk)
         
-        formulario = BuscarActividadForm(instance=actividad) # Para GET, formulario con datos del evento
+        formulario = ActividadForm(instance=actividad) # Para GET, formulario con datos del evento
     
     return render(
         request,
         'eventos/evento_form.html',
         {'formulario': formulario, 'action': 'edit'},
     )
-"""
-def detalleevento(request, pk):
-    evento = get_object_or_404(Actividad, pk=pk)
-    formulario = EventoForm(instance=evento)
-    return render(request, "eventos/evento_form.html", {"formulario": formulario,'action': 'detail','evento':evento})
+def detalleactividad(request, pk):
+    actividad = get_object_or_404(Actividad, pk=pk)
+    formulario = ActividadForm(instance=actividad)
+    return render(request, "eventos/evento_form.html", {"formulario": formulario,'action': 'detail','actividad':actividad})
 
+
+def nuevainscripcion(request):
+    if request.method == "POST":
+        formulario = InscripcionForm(request.POST) # Para POST, formulario con datos
+        
+        # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
+        if formulario.is_valid():
+            formulario.save()
+            
+            messages.success(request, "Inscripcion creada correctamente")
+            
+            return redirect("listaactividades")
+    else:
+        formulario = InscripcionForm() # Para GET, formulario vacío
+    
+    return render(request, 'eventos/inscripcion_form.html', {'formulario': formulario})
+
+
+"""
 def nuevoevento(request):
     if request.method == "POST":
         formulario = EventoForm(request.POST, request.FILES) # Para POST, formulario con datos

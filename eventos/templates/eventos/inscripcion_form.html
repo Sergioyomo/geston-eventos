@@ -1,0 +1,29 @@
+{% extends 'eventos/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block contenido %}
+    <h1>{% if action == 'edit' %}Editar {% elif action == 'detail' %}Detalles {% else %}Nueva{% endif %} inscripcion</h1>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if action == 'detail' %}
+            <fieldset disabled>
+        {% endif %}
+
+        {% crispy formulario %}
+
+        {% if action == 'detail' %}
+            </fieldset>
+        {% endif %}
+
+        {% if action != 'detail' %}
+            <button type="submit">{% if action == 'edit' %}Actualizar{% else %}Crear{% endif %} inscripcion</button>
+        {% endif %}
+    </form>
+    
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'listaactividades' %}">Volver a la página principal</a>
+{% endblock %}
